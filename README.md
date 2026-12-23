@@ -32,7 +32,7 @@ Without it, swapping one headline for another leaves the clicks between a third 
 
 [`spss/headers.sav`](spss/headers.sav) has every headline with its labels, and [`spss/headers.sps`](spss/headers.sps) does the whole analysis with the Base module: how the headlines are built, the regression, and margins that know that the headlines of one test move together.
 
-[A check](../../actions/workflows/check.yml) runs that syntax in PSPP, the free program that reads SPSS files, and compares its last table with Python's. They agree to the second decimal. The output is in [`spss/output.txt`](spss/output.txt).
+[A check](../../actions/workflows/check.yml) runs that syntax in PSPP, the free program that reads SPSS files, and compares its last table with Python's. They agree to a hundredth of a point. The output is in [`spss/output.txt`](spss/output.txt).
 
 ## How it works
 

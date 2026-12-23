@@ -1,0 +1,44 @@
+name: SPSS and Python agree
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  spss:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Install PSPP, the free program that runs SPSS syntax
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq pspp
+          pspp --version | head -1
+
+      - name: Main measurement
+        working-directory: spss
+        run: |
+          pspp headers.sps -o output.txt -O format=txt -O width=110
+          python3 check.py output.txt confirm
+
+      - name: The repeat, on the slice set aside
+        working-directory: spss
+        run: |
+          sed 's/^SELECT IF (slice = 2)\./SELECT IF (slice = 3)./' headers.sps > repeat.sps
+          pspp repeat.sps -o repeat.txt -O format=txt -O width=110
+          python3 check.py repeat.txt repeat
+
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: output
+          path: |
+            spss/output.txt
+            spss/repeat.txt

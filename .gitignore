@@ -1,0 +1,6 @@
+work/
+__pycache__/
+spss/repeat.sps
+spss/repeat.txt
+spss/scores.sav
+spss/model.sav
